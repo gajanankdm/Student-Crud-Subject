@@ -1,0 +1,9 @@
+<p>
+    <strong> {{msg || 'are you sure you want to remove the data!!'}}</strong>
+</p>
+<div class="d-flex justify-content-between">
+
+
+<button (click)="close(true)" mat-raised-button color="warn">yes</button>
+<button (click)="close(false)"  mat-raised-button color="primary">no</button>
+</div>

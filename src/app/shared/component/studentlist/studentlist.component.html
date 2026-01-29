@@ -1,0 +1,32 @@
+<table border="1" width="100%" cellpadding="8">
+    <thead>
+        <tr *ngIf="getdata.length>0;else student">
+            <th>Sr</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Edit</th>
+            <th>Remove</th>
+
+
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let s of getdata; let i=index ; trackBy:tracById">
+
+            <td>{{ i}}</td>
+            <td>{{ s.fname }}</td>
+            <td>{{ s.lname }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.contact }}</td>
+            <td><button (click)="onedit(s)" mat-raised-button color="primary">Edit</button></td>
+            <td><button (click)="onremovestd(s.id)" mat-raised-button color="warn">remove</button></td>
+        </tr>
+    </tbody>
+</table>
+
+<ng-template #student>
+    <p class="alert alert-danger"> <strong>student information is not available!!!!</strong></p>
+</ng-template>
